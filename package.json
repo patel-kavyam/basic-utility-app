@@ -1,0 +1,82 @@
+{
+  "name": "utility-studio",
+  "version": "0.1.5",
+  "productName": "Utility Studio",
+  "author": "Utility Studio",
+  "description": "Modular Windows desktop utility app for file conversion and everyday tools.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "build:installer": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win nsis && node scripts/copy-installer.js",
+    "build:win": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win && node scripts/copy-installer.js",
+    "release:patch": "npm version patch --no-git-tag-version && npm run build:installer",
+    "release:minor": "npm version minor --no-git-tag-version && npm run build:installer",
+    "release:major": "npm version major --no-git-tag-version && npm run build:installer"
+  },
+  "keywords": [
+    "electron",
+    "desktop",
+    "utility",
+    "converter"
+  ],
+  "license": "MIT",
+  "build": {
+    "appId": "com.kavyam.utilitystudio",
+    "productName": "Utility Studio",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "disableAsarIntegrity": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      {
+        "from": ".build-stage/src",
+        "to": "src"
+      },
+      "package.json",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme,LICENSE,LICENSE.md,LICENSE.txt}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples,docs}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/*.{map,md,txt,ts,iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,__pycache__,thumbs.db,.gitignore,.gitattributes}"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6"
+  }
+}
