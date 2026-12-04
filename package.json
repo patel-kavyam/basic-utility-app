@@ -8,8 +8,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.js",
-    "build:installer": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win nsis && node scripts/copy-installer.js",
-    "build:win": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win && node scripts/copy-installer.js",
+    "build:installer": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win nsis -c.electronDist=node_modules/electron/dist && node scripts/copy-installer.js",
+    "build:win": "node scripts/prepare-build.js && node --no-network-family-autoselection --dns-result-order=ipv4first ./node_modules/electron-builder/cli.js --win -c.electronDist=node_modules/electron/dist && node scripts/copy-installer.js",
     "release:patch": "npm version patch --no-git-tag-version && npm run build:installer",
     "release:minor": "npm version minor --no-git-tag-version && npm run build:installer",
     "release:major": "npm version major --no-git-tag-version && npm run build:installer"
@@ -37,7 +37,6 @@
     ],
     "afterPack": "scripts/after-pack.js",
     "disableAsarIntegrity": true,
-    "electronDist": "node_modules/electron/dist",
     "directories": {
       "output": "dist"
     },
