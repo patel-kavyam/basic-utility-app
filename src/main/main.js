@@ -202,6 +202,21 @@ if (!gotLock) {
     }).catch(() => {});
     registerExplorerContextMenu(app).catch(() => {});
     if (app.isPackaged) {
+      autoUpdater.on('update-downloaded', (info) => {
+        if (!mainWindow) return;
+        dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: 'Update Ready',
+          message: `Utility Studio ${info.version} has been downloaded.`,
+          detail: 'Restart the app now to apply the update?',
+          buttons: ['Restart Now', 'Later'],
+          defaultId: 0
+        }).then(({ response }) => {
+          if (response === 0) {
+            autoUpdater.quitAndInstall();
+          }
+        }).catch(() => {});
+      });
       autoUpdater.checkForUpdatesAndNotify().catch(() => {});
     }
 
