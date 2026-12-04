@@ -5,3 +5,4 @@ out/
 Thumbs.db
 
 .build-stage/
+installers/
