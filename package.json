@@ -1,6 +1,6 @@
 {
   "name": "utility-studio",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "productName": "Utility Studio",
   "author": "Utility Studio",
   "description": "Modular Windows desktop utility app for file conversion and everyday tools.",
@@ -28,7 +28,8 @@
       {
         "provider": "github",
         "owner": "patel-kavyam",
-        "repo": "basic-utility-app"
+        "repo": "basic-utility-app",
+        "releaseType": "release"
       }
     ],
     "compression": "maximum",
@@ -74,15 +75,7 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
-    },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "patel-kavyam",
-        "repo": "basic-utility-app",
-        "releaseType": "release"
-      }
-    ]
+    }
   },
   "devDependencies": {
     "electron": "^45.6.1",
