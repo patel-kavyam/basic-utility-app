@@ -198,7 +198,7 @@ if (!gotLock) {
     dialog.showMessageBox(mainWindow, {
       type: 'info',
       title: 'Utility Studio',
-      message: 'Hello World'
+      message: 'Successful'
     }).catch(() => {});
     registerExplorerContextMenu(app).catch(() => {});
     if (app.isPackaged) {
