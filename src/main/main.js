@@ -1,5 +1,6 @@
 const path = require('node:path');
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
+const { autoUpdater } = require('electron-updater');
 const { createSettingsStore } = require('./settings-store');
 const { expandDroppedPaths } = require('./file-helpers');
 const { createJobRunner } = require('./job-runner');
@@ -194,7 +195,15 @@ if (!gotLock) {
     settingsStore = createSettingsStore(app.getPath('userData'));
     registerIpcHandlers();
     createMainWindow();
+    dialog.showMessageBox(mainWindow, {
+      type: 'info',
+      title: 'Utility Studio',
+      message: 'Hello World'
+    }).catch(() => {});
     registerExplorerContextMenu(app).catch(() => {});
+    if (app.isPackaged) {
+      autoUpdater.checkForUpdatesAndNotify().catch(() => {});
+    }
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) {

@@ -1,6 +1,6 @@
 {
   "name": "utility-studio",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "productName": "Utility Studio",
   "author": "Utility Studio",
   "description": "Modular Windows desktop utility app for file conversion and everyday tools.",
@@ -24,6 +24,13 @@
   "build": {
     "appId": "com.kavyam.utilitystudio",
     "productName": "Utility Studio",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "patel-kavyam",
+        "repo": "basic-utility-app"
+      }
+    ],
     "compression": "maximum",
     "electronLanguages": [
       "en-US"
@@ -75,6 +82,7 @@
     "electron-builder": "^26.18.0"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "jszip": "^3.10.2",
     "pdf-lib": "^1.17.1",
     "sharp": "^0.35.6"
